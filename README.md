@@ -9,13 +9,13 @@ Un apuntador para ensayar presentaciones en voz alta, hecho para personas que ta
 <br />
 
 [![Supabase](https://img.shields.io/badge/Supabase-Auth%20·%20Postgres%20·%20RLS-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
-[![Vercel](https://img.shields.io/badge/Vercel-deploy-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://labkia.vercel.app)
+[![Vercel](https://img.shields.io/badge/Vercel-deploy-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://supaxclaudehack.vercel.app)
 [![Sin LLM](https://img.shields.io/badge/Lógica-determinista-7C5CFF?style=for-the-badge)](#cómo-funciona)
 [![Builder Day](https://img.shields.io/badge/Supabase%20Builder%20Day-CDMX%202026-7C5CFF?style=for-the-badge)](#)
 
 <br />
 
-[**Probar Labkia →**](https://labkia.vercel.app)
+[**Probar Labkia →**](https://supaxclaudehack.vercel.app)
 
 </div>
 
