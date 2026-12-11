@@ -45,3 +45,7 @@ create policy "own sessions" on public.sessions
 drop policy if exists "own cues" on public.cues;
 create policy "own cues" on public.cues
   for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- New projects do not expose new tables to the Data API by default: grant the signed-in role (anonymous users included).
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.scripts, public.sessions, public.cues to authenticated;
