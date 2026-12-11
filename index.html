@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Labkia · ensaya a tu ritmo</title>
+  <meta name="description" content="Labkia: ensaya tu presentación en voz alta. Te espera a tu ritmo, te sopla si lo pides." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true">◐</span> Labkia</div>
+    <div id="status" class="status" role="status">Conectando…</div>
+  </header>
+
+  <main>
+    <!-- 1. Paste script -->
+    <section id="view-script" class="view">
+      <h1>Te espera a tu ritmo,<br /><em>te sopla si lo pides.</em></h1>
+      <p class="lead">Pega el guion de tu presentación y ensáyalo en voz alta. Si te bloqueas, Labkia no se apura ni te juzga: cuando pidas ayuda, te dice tu siguiente palabra.</p>
+      <label for="title" class="sr">Título</label>
+      <input id="title" class="input" placeholder="Título (ej. Exposición de historia)" maxlength="80" />
+      <label for="script" class="sr">Guion</label>
+      <textarea id="script" class="input area" placeholder="Pega tu guion aquí…"></textarea>
+      <div class="row">
+        <button id="btn-start" class="btn primary">Empezar ensayo 🎙️</button>
+        <button id="btn-demo" class="btn ghost">Ver demo</button>
+      </div>
+      <p id="mic-note" class="note"></p>
+    </section>
+
+    <!-- 2. Rehearse -->
+    <section id="view-rehearse" class="view" hidden>
+      <div class="progress"><div id="progress-bar"></div></div>
+      <div id="sentences" class="sentences" aria-live="polite"></div>
+      <div id="cue" class="cue" aria-live="assertive" hidden>
+        <span class="cue-label">tu siguiente palabra</span>
+        <span id="cue-word" class="cue-word"></span>
+      </div>
+      <div class="controls">
+        <button id="btn-help" class="btn help">Ayuda <kbd>espacio</kbd></button>
+        <button id="btn-finish" class="btn ghost">Terminar</button>
+      </div>
+      <p class="note">Tómate tu tiempo. Una pausa larga no es un error. Di <b>“eh”</b> o toca <b>Ayuda</b> cuando quieras la siguiente palabra.</p>
+      <p id="heard" class="heard" aria-hidden="true"></p>
+    </section>
+
+    <!-- 3. Results -->
+    <section id="view-results" class="view" hidden>
+      <h2>¡Lo lograste! 🎉</h2>
+      <p id="summary" class="lead"></p>
+      <h3>Dónde pediste ayuda</h3>
+      <div id="heatmap" class="heatmap"></div>
+      <div id="warmup-wrap" hidden>
+        <h3>Calentamiento: tus 3 oraciones para repasar</h3>
+        <ol id="warmup" class="warmup"></ol>
+      </div>
+      <div class="row">
+        <button id="btn-again" class="btn primary">Ensayar otra vez</button>
+        <button id="btn-new" class="btn ghost">Nuevo guion</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Labkia no guarda tu audio: solo cuenta en qué oraciones pediste ayuda. No es una herramienta médica ni de terapia.</footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
