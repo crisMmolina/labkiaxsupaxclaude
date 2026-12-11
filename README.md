@@ -86,7 +86,7 @@ El esquema completo está en [`supabase/schema.sql`](supabase/schema.sql).
 ## Correr en local
 
 ```bash
-git clone https://github.com/crisMmolina/SupaxClaude-Hack.git labkia
+git clone https://github.com/crisMmolina/labkiaxsupaxclaude.git labkia
 cd labkia
 python3 -m http.server 5173
 ```
