@@ -1,6 +1,6 @@
 <div align="center">
 
-# ◐ Labkia
+<img src="assets/logo.svg" alt="Labkia" width="300" />
 
 **Te espera a tu ritmo, te sopla si lo pides.**
 
@@ -10,12 +10,12 @@ Un apuntador para ensayar presentaciones en voz alta, hecho para personas que ta
 
 [![Supabase](https://img.shields.io/badge/Supabase-Auth%20·%20Postgres%20·%20RLS-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com)
 [![Vercel](https://img.shields.io/badge/Vercel-deploy-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://supaxclaudehack.vercel.app)
-[![Sin LLM](https://img.shields.io/badge/Lógica-determinista-7C5CFF?style=for-the-badge)](#cómo-funciona)
-[![Builder Day](https://img.shields.io/badge/Supabase%20Builder%20Day-CDMX%202026-7C5CFF?style=for-the-badge)](#)
+[![Sin LLM](https://img.shields.io/badge/Lógica-determinista-1D2A28?style=for-the-badge)](#cómo-funciona)
+[![Builder Day](https://img.shields.io/badge/Supabase%20Builder%20Day-CDMX%202026-F0B13A?style=for-the-badge)](#)
 
 <br />
 
-[**Probar Labkia →**](https://supaxclaudehack.vercel.app)
+[**Probar Labkia**](https://supaxclaudehack.vercel.app)
 
 </div>
 
@@ -41,7 +41,7 @@ Labkia te deja ensayar **tu propio guion** en voz alta con un apuntador que:
 ## Demo en 30 segundos
 
 1. **Pega tu guion.** Labkia lo divide en oraciones.
-2. **Empieza el ensayo** 🎙️. La oración actual se resalta mientras hablas.
+2. **Empieza el ensayo**. La oración actual se resalta mientras hablas.
 3. **¿Te bloqueas?** Toca **Ayuda**, presiona espacio o di **"eh"**: aparece tu siguiente palabra y se dice en voz alta.
 4. **Termina.** Verás un mapa de calor con las oraciones donde pediste ayuda, y tus 3 oraciones para repasar sumando todos tus ensayos.
 

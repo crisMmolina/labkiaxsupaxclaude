@@ -22,7 +22,7 @@ async function initSupabase() {
       if (error) throw error;
     }
     online = true;
-    setStatus("Conectado · sesión anónima");
+    setStatus("Tus ensayos se guardan", true);
   } catch (e) {
     console.warn("Supabase unavailable, local mode", e);
     sb = null;
@@ -42,7 +42,7 @@ async function db(promise) {
   }
 }
 
-function setStatus(t) { $("status").textContent = t; }
+function setStatus(t, on = false) { $("status").textContent = t; $("status").classList.toggle("online", on); }
 
 // ---------- Text processing ----------
 const norm = (w) =>
@@ -217,7 +217,7 @@ function startMic() {
   };
   rec.onend = () => { if (st.active && !st.demo) try { rec.start(); } catch {} };
   rec.onerror = (e) => {
-    if (e.error === "not-allowed") { $("mic-note").textContent = "Sin permiso de micrófono. Prueba “Ver demo”."; stopRun(); show("script"); }
+    if (e.error === "not-allowed") { $("mic-note").textContent = "Labkia no tiene permiso de micrófono. Actívalo en el navegador o mira el ensayo de ejemplo."; stopRun(); show("script"); }
   };
   rec.start();
   return true;
@@ -247,7 +247,7 @@ async function begin(demo) {
   }
   if (demo) runDemo();
   else if (!startMic()) {
-    $("mic-note").textContent = "Tu navegador no reconoce voz (usa Chrome). Mira la demo o usa el botón Ayuda.";
+    $("mic-note").textContent = "Este navegador no reconoce voz. Abre Labkia en Chrome o mira el ensayo de ejemplo.";
   }
 }
 
@@ -273,14 +273,13 @@ async function finish() {
   const counts = st.sentences.map((_, i) => cues.filter((c) => c.sentence_idx === i).length);
   const max = Math.max(1, ...counts);
   const asked = cues.filter((c) => c.kind === "requested").length;
-  $("summary").textContent = `${st.sentences.length} oraciones en ${duration} s · pediste ayuda ${asked} ${asked === 1 ? "vez" : "veces"}${cues.length > asked ? ` · ${cues.length - asked} pausa${cues.length - asked === 1 ? "" : "s"} larga${cues.length - asked === 1 ? "" : "s"}` : ""}.`;
+  const long = cues.length - asked;
+  $("summary").textContent = `Dijiste ${st.sentences.length} oraciones en ${duration} s y pediste ayuda ${asked} ${asked === 1 ? "vez" : "veces"}.${long ? ` Labkia te mostró la palabra en ${long} ${long === 1 ? "pausa larga" : "pausas largas"}.` : ""}`;
   $("heatmap").innerHTML = "";
   st.sentences.forEach((s, i) => {
     const row = document.createElement("div");
-    row.className = "heat";
-    const a = counts[i] / max;
-    row.style.borderLeftColor = counts[i] ? `rgba(124,92,255,${0.25 + 0.75 * a})` : "var(--brand-soft)";
-    row.style.background = counts[i] ? `rgba(255,209,102,${0.15 + 0.45 * a})` : "var(--card)";
+    row.className = counts[i] ? "heat" : "heat none";
+    row.style.setProperty("--a", (0.3 + 0.7 * counts[i] / max).toFixed(2));
     row.innerHTML = `<span class="n">${counts[i] ? counts[i] + "×" : "—"}</span><span class="t"></span>`;
     row.querySelector(".t").textContent = s;
     $("heatmap").appendChild(row);
@@ -337,7 +336,7 @@ function runDemo() {
 // ---------- Wiring ----------
 $("btn-start").onclick = () => {
   const text = $("script").value.trim();
-  if (splitSentences(text).length === 0) { $("mic-note").textContent = "Pega tu guion primero."; return; }
+  if (splitSentences(text).length === 0) { $("mic-note").textContent = "Pega tu guion para empezar."; return; }
   st.scriptId = null;
   loadScript($("title").value.trim(), text);
   begin(false);
